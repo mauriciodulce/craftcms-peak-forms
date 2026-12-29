@@ -1,0 +1,18 @@
+{
+   "$schema": "https://www.schemastore.org/package.json",
+   "name": "craftcms-peak-forms",
+   "private": true,
+   "type": "module",
+   "scripts": {
+      "lint": "eslint .",
+      "test:js": "find tests/Unit -name '*.test.js' -exec node --test {} +",
+      "format": "prettier --write resources tests '*.js'",
+      "format:check": "prettier --check resources tests '*.js'"
+   },
+   "devDependencies": {
+      "@eslint/js": "^10.0.1",
+      "eslint": "^10.15.0",
+      "globals": "^17.13.0",
+      "prettier": "^3.10.1"
+   }
+}

@@ -1,0 +1,62 @@
+{
+    "name": "mauriciodulce/craftcms-peak-forms",
+    "description": "Forms for Craft CMS, defined in project config",
+    "type": "craft-plugin",
+    "version": "1.0.0-alpha.1",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Mauricio Dulce",
+            "homepage": "https://github.com/mauriciodulce"
+        }
+    ],
+    "require": {
+        "php": "^8.5",
+        "craftcms/cms": "^6.0.0-beta.6"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.9",
+        "laravel/pint": "^1.27",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.1",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MauricioDulce\\PeakForms\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MauricioDulce\\PeakForms\\Tests\\": "tests/",
+            "CraftCms\\Cms\\Database\\Factories\\": "vendor/craftcms/cms/database/Factories/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --parallel",
+        "lint:check": "pint --parallel --test",
+        "types:check": "phpstan analyse --memory-limit=1G",
+        "test": [
+            "@lint:check",
+            "@types:check",
+            "pest"
+        ]
+    },
+    "extra": {
+        "name": "Peak Forms",
+        "handle": "craftcms-peak-forms",
+        "class": "MauricioDulce\\PeakForms\\Plugin",
+        "developer": "Mauricio Dulce",
+        "developerUrl": "https://github.com/mauriciodulce"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "craftcms/plugin-installer": true,
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

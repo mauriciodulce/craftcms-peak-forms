@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - src/
+        - database/
+        - routes/
+
+    bootstrapFiles:
+        - tests/phpstan.php
+
+    level: 7

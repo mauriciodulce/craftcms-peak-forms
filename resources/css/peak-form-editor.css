@@ -1,0 +1,242 @@
+:host {
+   --surface: var(--c-surface-default, Canvas);
+   --sunken: var(--c-surface-sunken, Canvas);
+   --text: var(--c-text-default, CanvasText);
+   --quiet: var(--c-text-quiet, GrayText);
+   --line: var(--c-color-neutral-border-normal, GrayText);
+   --accent: var(--c-color-accent-border-loud, Highlight);
+   --danger: var(--c-color-danger-on-normal, var(--text));
+   --danger-line: var(--c-color-danger-border-normal, var(--danger));
+   --radius: var(--c-input-radius, 0.25rem);
+
+   container-type: inline-size;
+   display: block;
+   margin-block: 1.5rem;
+   color: var(--text);
+}
+
+* {
+   box-sizing: border-box;
+}
+
+h2 {
+   margin: 0;
+   font-size: 1em;
+}
+
+ol,
+ul,
+p {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+   font: inherit;
+   color: inherit;
+}
+
+button {
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--surface);
+   cursor: pointer;
+}
+
+button:disabled {
+   opacity: 0.4;
+   cursor: default;
+}
+
+:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 1px;
+}
+
+.editor {
+   display: grid;
+   gap: 1rem;
+   align-items: start;
+}
+
+.panel {
+   display: grid;
+   gap: 0.75rem;
+   padding: 1rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+}
+
+.add {
+   padding: 0.5rem 0.75rem;
+   text-align: start;
+}
+
+.canvas {
+   padding: 0.5rem 1rem;
+   border-radius: var(--radius);
+   background: var(--sunken);
+}
+
+.empty {
+   padding: 2rem;
+   color: var(--quiet);
+   text-align: center;
+}
+
+.gap {
+   height: 0.75rem;
+   border-radius: var(--radius);
+}
+
+:host([data-dragging]) .gap {
+   height: 1.5rem;
+}
+
+.gap[data-drop] {
+   background: var(--accent);
+}
+
+.row {
+   display: grid;
+   grid-auto-columns: minmax(0, 1fr);
+   grid-auto-flow: column;
+   gap: 0.75rem;
+}
+
+.card {
+   display: grid;
+   align-content: space-between;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--surface);
+}
+
+.card[draggable] {
+   cursor: grab;
+}
+
+.card[data-invalid] {
+   border-color: var(--danger-line);
+}
+
+.card[data-selected] {
+   border-color: var(--accent);
+   box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card[data-drop='before'] {
+   box-shadow: -0.25rem 0 0 var(--accent);
+}
+
+.card[data-drop='after'] {
+   box-shadow: 0.25rem 0 0 var(--accent);
+}
+
+.select {
+   display: grid;
+   grid-template-columns: 1fr auto;
+   column-gap: 0.5rem;
+   width: 100%;
+   padding: 0.75rem;
+   overflow-wrap: anywhere;
+   border: 0;
+   background: none;
+   text-align: start;
+}
+
+/* The warning goes beside the type, so the cards below do not move while someone presses one. */
+.select strong {
+   grid-column: 1 / -1;
+}
+
+.select small:not(.error) {
+   color: var(--quiet);
+}
+
+.actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.25rem;
+   padding: 0 0.75rem 0.75rem;
+}
+
+.actions button {
+   min-width: max(1.75rem, 24px);
+   min-height: max(1.75rem, 24px);
+}
+
+.control {
+   display: grid;
+   gap: 0.25rem;
+}
+
+label {
+   font-weight: 600;
+}
+
+label.check {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+   min-height: 1.5rem;
+}
+
+label.check input {
+   width: 1.5rem;
+   height: 1.5rem;
+   margin: 0;
+}
+
+.help {
+   color: var(--quiet);
+}
+
+.error {
+   color: var(--danger);
+}
+
+input[type='text'],
+select,
+textarea {
+   width: 100%;
+   padding: 0.5rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--surface);
+}
+
+textarea {
+   resize: vertical;
+}
+
+:is(input, select, textarea)[aria-invalid] {
+   border-color: var(--danger-line);
+}
+
+.code {
+   font-family: ui-monospace, monospace;
+}
+
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+   white-space: nowrap;
+}
+
+@container (min-width: 48rem) {
+   .editor {
+      grid-template-columns: 11rem minmax(0, 1fr) 15rem;
+   }
+
+   :host([readonly]) .editor {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+   }
+}
